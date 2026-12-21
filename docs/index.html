@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>quran-promise (deprecated)</title>
+<meta name="description" content="quran-promise is deprecated. Use quran-json, quran-meta or @quranjs/api instead.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.ico">
+<style>
+  :root {
+    --bg: #fbfaf7; --surface: #ffffff; --text: #1f2328; --muted: #5d646d;
+    --border: #e3e0d8; --accent: #0f6b5c; --code-bg: #f3f1ec;
+    --warn-bg: #fff4e5; --warn-border: #e8a13a; --warn-text: #6b4200;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #15171a; --surface: #1c1f23; --text: #e6e6e3; --muted: #a0a6ad;
+      --border: #30343a; --accent: #5cc4ae; --code-bg: #24282d;
+      --warn-bg: #2b2112; --warn-border: #b97a1d; --warn-text: #f3cf96;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  a { color: var(--accent); text-underline-offset: 2px; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+
+  header { padding: 56px 0 28px; }
+  .title-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  h1 { font-size: 2rem; line-height: 1.2; margin: 0; letter-spacing: -0.01em; }
+  .pill {
+    font-size: .75rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
+    padding: 3px 10px; border-radius: 999px;
+    background: var(--warn-bg); color: var(--warn-text); border: 1px solid var(--warn-border);
+  }
+  .tagline { color: var(--muted); margin: 10px 0 0; font-size: 1.05rem; }
+  .links { margin-top: 14px; font-size: .95rem; }
+  .links a { margin-right: 18px; }
+
+  .notice {
+    background: var(--warn-bg); border: 1px solid var(--warn-border); border-left-width: 5px;
+    border-radius: 8px; padding: 16px 20px; color: var(--text);
+  }
+  .notice strong { color: var(--warn-text); }
+  .notice p { margin: 0; }
+  .notice p + p { margin-top: 8px; }
+
+  section { padding: 28px 0 8px; }
+  h2 { font-size: 1.35rem; margin: 0 0 6px; letter-spacing: -0.005em; }
+  h3 { font-size: 1.05rem; margin: 26px 0 6px; }
+  .lead { color: var(--muted); margin: 0 0 18px; }
+
+  .cards { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    padding: 16px 18px; display: flex; flex-direction: column;
+  }
+  .card h3 { margin: 0 0 4px; font-size: 1rem; }
+  .card h3 a { text-decoration: none; }
+  .card h3 a:hover { text-decoration: underline; }
+  .card p { margin: 0 0 12px; color: var(--muted); font-size: .93rem; flex: 1; }
+  .card code { font-size: .82rem; }
+
+  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; font-size: .88em; }
+  pre {
+    background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px;
+    padding: 14px 16px; overflow-x: auto; font-size: .86rem; line-height: 1.55; margin: 8px 0 0;
+  }
+  pre code { background: none; padding: 0; font-size: inherit; }
+  .c { color: var(--muted); }
+
+  table { width: 100%; border-collapse: collapse; font-size: .93rem; margin-top: 8px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { font-weight: 600; color: var(--muted); font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; }
+  .table-wrap { overflow-x: auto; }
+
+  details {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    padding: 4px 18px; margin-top: 8px;
+  }
+  summary { cursor: pointer; padding: 10px 0; font-weight: 600; }
+  details[open] summary { border-bottom: 1px solid var(--border); margin-bottom: 6px; }
+  details > :last-child { margin-bottom: 14px; }
+
+  footer {
+    margin-top: 40px; padding: 24px 0 48px; border-top: 1px solid var(--border);
+    color: var(--muted); font-size: .88rem;
+  }
+  footer p { margin: 0 0 6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="title-row">
+    <h1>quran-promise</h1>
+    <span class="pill">Deprecated</span>
+  </div>
+  <p class="tagline">A promise-based Node.js module for querying the text of the Holy Quran, with translations and chapter metadata.</p>
+  <div class="links">
+    <a href="https://github.com/tjaffri/q-promise">GitHub (archived)</a>
+    <a href="https://www.npmjs.com/package/quran-promise">npm</a>
+    <a href="https://github.com/tjaffri/q-promise/blob/master/CHANGELOG.md">Changelog</a>
+  </div>
+</header>
+
+<div class="notice" role="note">
+  <p><strong>This package is no longer maintained.</strong></p>
+  <p>quran-promise was written in 2016, when async/await was new to JavaScript and a promise-based API was a real improvement. It relies on an old native SQLite build that no longer installs on supported versions of Node.js, and the packages below now do the same job better. Please use one of them instead.</p>
+</div>
+
+<section id="alternatives">
+  <h2>What to use instead</h2>
+  <p class="lead">All three are actively maintained. The first two need no database and no native build.</p>
+  <div class="cards">
+    <div class="card">
+      <h3><a href="https://www.npmjs.com/package/quran-json">quran-json</a></h3>
+      <p>The Uthmani text, a transliteration and translations in 10 languages (including English and Urdu), as plain JSON.</p>
+      <code>npm i quran-json</code>
+    </div>
+    <div class="card">
+      <h3><a href="https://www.npmjs.com/package/quran-meta">quran-meta</a></h3>
+      <p>Surah, juz, hizb, page, ruku and sajda metadata, with lookup helpers. Typed, with zero dependencies.</p>
+      <code>npm i quran-meta</code>
+    </div>
+    <div class="card">
+      <h3><a href="https://www.npmjs.com/package/@quranjs/api">@quranjs/api</a></h3>
+      <p>The official client for the quran.com API: many more translations, tafsir, audio and search. Needs network access.</p>
+      <code>npm i @quranjs/api</code>
+    </div>
+  </div>
+</section>
+
+<section id="migrating">
+  <h2>Migrating</h2>
+  <p class="lead">How each quran-promise call maps onto the replacements.</p>
+
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>quran-promise</th><th>Replacement</th></tr></thead>
+    <tbody>
+      <tr><td><code>quran.get(chapter, verse)</code></td><td><code>quran-json</code>, one chapter file per surah</td></tr>
+      <tr><td><code>quran.select(filters, options, langs)</code></td><td><code>quran-json</code>, per-language files</td></tr>
+      <tr><td><code>quran.chapters(id)</code></td><td><code>quran-meta</code>: <code>getSurahMeta(id)</code></td></tr>
+      <tr><td><code>quran.juz(id)</code></td><td><code>quran-meta</code>: <code>getJuzMeta(id)</code>, <code>findJuz(surah, ayah)</code></td></tr>
+      <tr><td><code>quran.search(lang, text)</code></td><td>Filter <code>quran-json</code> locally, or use <code>@quranjs/api</code> search</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Verses and translations</h3>
+<pre><code><span class="c">// Before</span>
+const verses = await quran.select({ chapter: 1 }, {}, ['en']);
+verses[2].ar; verses[2].en;
+
+<span class="c">// After: quran-json</span>
+const fatiha = require('quran-json/dist/chapters/en/1.json');
+fatiha.verses[2].text;         <span class="c">// "<bdi dir="rtl" lang="ar">ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</bdi>"</span>
+fatiha.verses[2].translation;  <span class="c">// "The Entirely Merciful, the Especially Merciful"</span></code></pre>
+
+  <h3>Chapter and juz metadata</h3>
+<pre><code><span class="c">// Before</span>
+const [fatiha] = await quran.chapters(1);  <span class="c">// { ayas: 7, type: 'Meccan', ... }</span>
+const [juz28] = await quran.juz(28);       <span class="c">// { surah: 58, ayah: 1 }</span>
+
+<span class="c">// After: quran-meta</span>
+import { getSurahMeta, getJuzMeta } from 'quran-meta/hafs';
+getSurahMeta(1);   <span class="c">// { ayahCount: 7, isMeccan: true, rukuCount: 1, ... }</span>
+getJuzMeta(28);    <span class="c">// { first: [58, 1], last: [66, 12], ... }</span></code></pre>
+
+  <h3>Text search</h3>
+<pre><code><span class="c">// After: a local search over quran-json</span>
+const quran = require('quran-json/dist/quran_en.json');
+const hits = quran.flatMap(surah =&gt;
+  surah.verses
+    .filter(v =&gt; v.translation.toLowerCase().includes('mercy'))
+    .map(v =&gt; ({ chapter: surah.id, verse: v.id, text: v.translation })));</code></pre>
+
+  <h3>Things to check when switching</h3>
+  <ul>
+    <li><strong>Translations differ.</strong> quran-promise shipped Shakir (English), Jawadi (Urdu) and a Hindi translation from <a href="http://tanzil.net/">Tanzil</a>. quran-json uses Saheeh International for English and has a different Urdu translation and no Hindi. If you need a specific translation, <code>@quranjs/api</code> offers the widest choice.</li>
+    <li><strong>Arabic diacritics differ slightly.</strong> Both use Uthmani script, but from different sources, so exact string comparisons against stored text may not match.</li>
+    <li><strong>Shapes differ.</strong> quran-json groups verses under each chapter (<code>verses[].id</code>, <code>.text</code>, <code>.translation</code>) rather than returning flat <code>{ chapter, verse, ar }</code> rows.</li>
+  </ul>
+</section>
+
+<section id="api">
+  <h2>Original API reference</h2>
+  <p class="lead">Kept for anyone maintaining code that still uses quran-promise. Every method is async.</p>
+
+  <details>
+    <summary>Show the quran-promise API</summary>
+<pre><code>const Quran = require('quran-promise');
+const quran = new Quran();</code></pre>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Method</th><th>Returns</th></tr></thead>
+      <tbody>
+        <tr><td><code>get(chapter, verse?)</code></td><td>Array of Arabic verse strings for a chapter, or a single verse.</td></tr>
+        <tr><td><code>chapters(id?)</code></td><td>Chapter rows: <code>id, start, ayas, ord, rukus, arname, tname, enname, type</code>. Every chapter if <code>id</code> is omitted.</td></tr>
+        <tr><td><code>juz(id?)</code></td><td>Juz rows: <code>id, surah, ayah</code> (where each juz starts). All 30, plus an end marker, if <code>id</code> is omitted.</td></tr>
+        <tr><td><code>select(filters, options?, langs?)</code></td><td>Verse rows <code>{ chapter, verse, ar, …langs }</code>. <code>filters</code>: <code>{ chapter, verse }</code>, values or arrays. <code>options</code>: <code>{ limit, offset }</code>. <code>langs</code>: any of <code>'en'</code>, <code>'ur'</code>, <code>'hi'</code>.</td></tr>
+        <tr><td><code>search(lang, text)</code></td><td>Intended to find verses containing <code>text</code>. Broken in the last release (0.0.12): it always throws an SQL error.</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </details>
+</section>
+
+<footer>
+  <p>Quran text and translations by the <a href="http://tanzil.net/">Tanzil Project</a> (CC BY 3.0). Inspired by the <a href="https://www.npmjs.com/package/quran">quran</a> npm module.</p>
+  <p>MIT © 2016 Axis, the Information Professionals.</p>
+</footer>
+
+</div>
+</body>
+</html>

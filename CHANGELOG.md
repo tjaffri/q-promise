@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+### Deprecated - 2026-12-21
+
+- This package is deprecated and the repository is archived. It no longer installs on
+  supported Node.js versions. See the README for maintained alternatives
+  (`quran-json`, `quran-meta`, `@quranjs/api`).
+
 ### [v0.0.7] - 2016-09-15
 
 - Fixed database relative path issues and tested in a separate node application
